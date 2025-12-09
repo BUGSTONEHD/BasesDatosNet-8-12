@@ -1,0 +1,218 @@
+﻿@model IEnumerable<BasesDatosNet.Models.Recurso>
+
+@{
+    ViewData["Title"] = "Recursos";
+}
+
+<div class="container-fluid py-4">
+
+    <!-- Header Section -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h1 class="fw-bold text-primary mb-2">
+                        <i class="bi bi-tools me-2"></i>Gestión de Recursos
+                    </h1>
+                    <p class="text-muted mb-0">Administra todos los recursos del sistema</p>
+                </div>
+                <div>
+                    <a asp-action="Create" class="btn btn-primary btn-lg rounded-3">
+                        <i class="bi bi-plus-circle me-2"></i>Crear Nuevo Recurso
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Search and Filter Section -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm rounded-3">
+                <div class="card-body">
+                    <div class="row g-3">
+
+                        <div class="col-md-4">
+                            <div class="input-group input-group-lg">
+                                <span class="input-group-text bg-white border-end-0">
+                                    <i class="bi bi-search text-muted"></i>
+                                </span>
+                                <input type="text" class="form-control border-start-0" placeholder="Buscar recursos..." id="searchInput">
+                            </div>
+                        </div>
+
+                        <div class="col-md-3">
+                            <select class="form-select form-select-lg" id="filterTipo">
+                                <option value="">Todos los tipos</option>
+                                <option value="Material">Material</option>
+                                <option value="Equipo">Equipo</option>
+                                <option value="Herramienta">Herramienta</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-3">
+                            <select class="form-select form-select-lg" id="filterEstado">
+                                <option value="">Todos los estados</option>
+                                <option value="Disponible">Disponible</option>
+                                <option value="Ocupado">Ocupado</option>
+                                <option value="Dañado">Dañado</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-2">
+                            <button class="btn btn-outline-secondary btn-lg w-100" onclick="resetFilters()">
+                                <i class="bi bi-arrow-clockwise me-2"></i>Limpiar
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Table Section -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm rounded-3">
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0" id="recursosTable">
+                            <thead class="bg-light">
+                                <tr>
+                                    <th class="px-4 py-3">
+                                        <i class="bi bi-tag me-2"></i>@Html.DisplayNameFor(model => model.NombreRecurso)
+                                    </th>
+
+                                    <th class="py-3">
+                                        <i class="bi bi-info-circle me-2"></i>@Html.DisplayNameFor(model => model.EstadoRecurso)
+                                    </th>
+
+                                    <th class="py-3">
+                                        <i class="bi bi-layers me-2"></i>@Html.DisplayNameFor(model => model.TipoRecurso)
+                                    </th>
+
+                                    <th class="py-3">
+                                        <i class="bi bi-123 me-2"></i>@Html.DisplayNameFor(model => model.CantidadRecurso)
+                                    </th>
+
+                                    <th class="px-4 py-3 text-center">Acciones</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                @foreach (var item in Model)
+                                {
+                                    <tr>
+                                        <!-- Nombre -->
+                                        <td class="px-4 py-3">
+                                            <div class="d-flex align-items-center">
+                                                <i class="bi bi-box-seam text-primary me-2" style="font-size: 1.5rem;"></i>
+                                                <strong>@item.NombreRecurso</strong>
+                                            </div>
+                                        </td>
+
+                                        <!-- Estado -->
+                                        <td class="py-3">
+                                            @{
+                                                var estadoClass = item.EstadoRecurso switch
+                                                {
+                                                    "Disponible" => "success",
+                                                    "Ocupado" => "warning",
+                                                    "Dañado" => "danger",
+                                                    _ => "secondary"
+                                                };
+
+                                                var estadoIcon = item.EstadoRecurso switch
+                                                {
+                                                    "Disponible" => "check-circle",
+                                                    "Ocupado" => "clock",
+                                                    "Dañado" => "x-circle",
+                                                    _ => "info-circle"
+                                                };
+                                            }
+
+                                            <span class="badge bg-@estadoClass bg-opacity-10 text-@estadoClass px-3 py-2">
+                                                <i class="bi bi-@estadoIcon me-1"></i>@item.EstadoRecurso
+                                            </span>
+                                        </td>
+
+                                        <!-- Tipo -->
+                                        <td class="py-3">
+                                            <span class="badge bg-info bg-opacity-10 text-info px-3 py-2">
+                                                @item.TipoRecurso
+                                            </span>
+                                        </td>
+
+                                        <!-- Cantidad -->
+                                        <td class="py-3">
+                                            <strong>@item.CantidadRecurso</strong>
+                                        </td>
+
+                                        <!-- Acciones -->
+                                        <td class="px-4 py-3 text-center">
+                                            <div class="btn-group" role="group">
+                                                <a asp-action="Details" asp-route-id="@item.IdRecurso"
+                                                   class="btn btn-sm btn-outline-primary" title="Ver Detalles">
+                                                    <i class="bi bi-eye"></i>
+                                                </a>
+
+                                                <a asp-action="Edit" asp-route-id="@item.IdRecurso"
+                                                   class="btn btn-sm btn-outline-warning" title="Editar">
+                                                    <i class="bi bi-pencil"></i>
+                                                </a>
+
+                                                <a asp-action="Delete" asp-route-id="@item.IdRecurso"
+                                                   class="btn btn-sm btn-outline-danger" title="Eliminar">
+                                                    <i class="bi bi-trash"></i>
+                                                </a>
+                                            </div>
+                                        </td>
+
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    <script>
+
+        document.getElementById('searchInput').addEventListener('keyup', filterTable);
+        document.getElementById('filterTipo').addEventListener('change', filterTable);
+        document.getElementById('filterEstado').addEventListener('change', filterTable);
+
+        function filterTable() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const tipoFilter = document.getElementById('filterTipo').value.toLowerCase();
+            const estadoFilter = document.getElementById('filterEstado').value.toLowerCase();
+
+            const rows = document.querySelectorAll('#recursosTable tbody tr');
+
+            rows.forEach(row => {
+                const text = row.textContent.toLowerCase();
+                const tipo = row.cells[2].textContent.toLowerCase();
+                const estado = row.cells[1].textContent.toLowerCase();
+
+                const matchSearch = text.includes(searchTerm);
+                const matchTipo = !tipoFilter || tipo.includes(tipoFilter);
+                const matchEstado = !estadoFilter || estado.includes(estadoFilter);
+
+                row.style.display = matchSearch && matchTipo && matchEstado ? '' : 'none';
+            });
+        }
+
+        function resetFilters() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('filterTipo').value = '';
+            document.getElementById('filterEstado').value = '';
+            filterTable();
+        }
+    </script>
+}

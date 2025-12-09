@@ -1,0 +1,108 @@
+﻿@model BasesDatosNet.Models.Recurso
+@{
+    ViewData["Title"] = "Editar Recurso";
+}
+
+<div class="container py-4">
+    <!-- Header Section -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a asp-action="Index" class="text-decoration-none">Recursos</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Editar</li>
+                </ol>
+            </nav>
+            <h1 class="fw-bold text-primary mb-2">
+                <i class="bi bi-pencil-square me-2"></i>Editar Recurso
+            </h1>
+            <p class="text-muted">Modifica la información del recurso</p>
+        </div>
+    </div>
+
+    <!-- Form Section -->
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm rounded-4">
+                <div class="card-body p-4">
+                    <form asp-action="Edit">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger rounded-3 mb-4" role="alert"></div>
+                        <input type="hidden" asp-for="IdRecurso" />
+
+                        <!-- Nombre Recurso -->
+                        <div class="mb-4">
+                            <label asp-for="NombreRecurso" class="form-label fw-semibold">
+                                <i class="bi bi-box-seam me-2"></i>Nombre del Recurso
+                            </label>
+                            <input asp-for="NombreRecurso" class="form-control form-control-lg rounded-3"
+                                   placeholder="Ej: Laptop, Escritorio, Silla…" />
+                            <span asp-validation-for="NombreRecurso" class="text-danger small"></span>
+                        </div>
+
+                        <!-- Estado Recurso -->
+                        <div class="mb-4">
+                            <label asp-for="EstadoRecurso" class="form-label fw-semibold">
+                                <i class="bi bi-info-circle me-2"></i>Estado del Recurso
+                            </label>
+                            <select asp-for="EstadoRecurso" class="form-select form-select-lg rounded-3">
+                                <option value="">Seleccione un estado</option>
+                                <option value="Disponible">Disponible</option>
+                                <option value="En Uso">En Uso</option>
+                                <option value="Dañado">Dañado</option>
+                                <option value="Inactivo">Inactivo</option>
+                            </select>
+                            <span asp-validation-for="EstadoRecurso" class="text-danger small"></span>
+                        </div>
+
+                        <!-- Tipo Recurso -->
+                        <div class="mb-4">
+                            <label asp-for="TipoRecurso" class="form-label fw-semibold">
+                                <i class="bi bi-tag me-2"></i>Tipo de Recurso
+                            </label>
+                            <input asp-for="TipoRecurso" class="form-control form-control-lg rounded-3"
+                                   placeholder="Ej: Equipo, Herramienta, Mobiliario…" />
+                            <span asp-validation-for="TipoRecurso" class="text-danger small"></span>
+                        </div>
+
+                        <!-- Cantidad Recurso -->
+                        <div class="mb-4">
+                            <label asp-for="CantidadRecurso" class="form-label fw-semibold">
+                                <i class="bi bi-hash me-2"></i>Cantidad Disponible
+                            </label>
+                            <input asp-for="CantidadRecurso" class="form-control form-control-lg rounded-3"
+                                   placeholder="Ej: 10" />
+                            <span asp-validation-for="CantidadRecurso" class="text-danger small"></span>
+                        </div>
+
+                        <!-- Buttons -->
+                        <div class="d-flex gap-3 mt-4">
+                            <button type="submit" class="btn btn-primary btn-lg rounded-3 flex-grow-1">
+                                <i class="bi bi-check-circle me-2"></i>Guardar Cambios
+                            </button>
+                            <a asp-action="Index" class="btn btn-outline-secondary btn-lg rounded-3">
+                                <i class="bi bi-x-circle me-2"></i>Cancelar
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Help Card -->
+            <div class="card border-0 bg-light mt-3">
+                <div class="card-body p-3">
+                    <small class="text-muted">
+                        <i class="bi bi-info-circle me-2"></i>
+                        Revisa cuidadosamente los datos antes de guardarlos.
+                    </small>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

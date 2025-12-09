@@ -1,0 +1,179 @@
+﻿@model IEnumerable<BasesDatosNet.Models.Tarea>
+@{
+    ViewData["Title"] = "Tareas";
+}
+
+<div class="container-fluid py-4">
+    <div class="row mb-4">
+        <div class="col-12 d-flex justify-content-between align-items-center">
+            <div>
+                <h1 class="fw-bold text-primary mb-2"><i class="bi bi-list-check me-2"></i>Gestión de Tareas</h1>
+                <p class="text-muted mb-0">Administra las tareas asignadas</p>
+            </div>
+            <div>
+                <a asp-action="Create" class="btn btn-primary btn-lg rounded-3">
+                    <i class="bi bi-plus-circle me-2"></i>Crear Nueva Tarea
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Search / Filter -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm rounded-3">
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <div class="input-group input-group-lg">
+                                <span class="input-group-text bg-white border-end-0"><i class="bi bi-search text-muted"></i></span>
+                                <input id="searchInput" type="text" class="form-control border-start-0" placeholder="Buscar tareas..." />
+                            </div>
+                        </div>
+
+                        <div class="col-md-3">
+                            <select id="filterProyecto" class="form-select form-select-lg">
+                                <option value="">Todos los proyectos</option>
+                                @* Opciones dinámicas si quieres pueden agregarse desde el servidor *@
+                            </select>
+                        </div>
+
+                        <div class="col-md-3">
+                            <select id="filterEstado" class="form-select form-select-lg">
+                                <option value="">Todos los estados</option>
+                                <option>Asignada</option>
+                                <option>En progreso</option>
+                                <option>Completada</option>
+                                <option>Pendiente</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-2">
+                            <button class="btn btn-outline-secondary btn-lg w-100" onclick="resetFilters()">
+                                <i class="bi bi-arrow-clockwise me-2"></i>Limpiar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Table -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm rounded-3">
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0" id="tareasTable">
+                            <thead class="bg-light">
+                                <tr>
+                                    <th class="px-4 py-3"><i class="bi bi-card-text me-2"></i>@Html.DisplayNameFor(m => m.DescripcionTarea)</th>
+                                    <th class="py-3"><i class="bi bi-calendar-event me-2"></i>@Html.DisplayNameFor(m => m.FechaAsignacion)</th>
+                                    <th class="py-3"><i class="bi bi-calendar-check me-2"></i>@Html.DisplayNameFor(m => m.FechaEntrega)</th>
+                                    <th class="py-3"><i class="bi bi-info-circle me-2"></i>@Html.DisplayNameFor(m => m.Estado)</th>
+                                    <th class="py-3"><i class="bi bi-paperclip me-2"></i>@Html.DisplayNameFor(m => m.EvidenciaTarea)</th>
+                                    <th class="py-3"><i class="bi bi-kanban me-2"></i>@Html.DisplayNameFor(m => m.ProyectoNavigation)</th>
+                                    <th class="py-3"><i class="bi bi-people me-2"></i>@Html.DisplayNameFor(m => m.RecursoTareaNavigation)</th>
+                                    <th class="px-4 py-3 text-center">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model)
+                                {
+                                    <tr>
+                                        <td class="px-4 py-3">
+                                            <strong>@Html.DisplayFor(mItem => item.DescripcionTarea)</strong>
+                                        </td>
+
+                                        <td class="py-3">@Html.DisplayFor(mItem => item.FechaAsignacion)</td>
+                                        <td class="py-3">@Html.DisplayFor(mItem => item.FechaEntrega)</td>
+
+                                        <td class="py-3">
+                                            @{
+                                                var est = item.Estado ?? "";
+                                                var estadoClass = est switch
+                                                {
+                                                    "Completada" => "success",
+                                                    "En progreso" => "warning",
+                                                    "Pendiente" => "danger",
+                                                    _ => "secondary"
+                                                };
+                                                var estadoIcon = est switch
+                                                {
+                                                    "Completada" => "check-circle",
+                                                    "En progreso" => "gear",
+                                                    "Pendiente" => "exclamation-circle",
+                                                    _ => "info-circle"
+                                                };
+                                            }
+                                            <span class="badge bg-@estadoClass bg-opacity-10 text-@estadoClass px-3 py-2">
+                                                <i class="bi bi-@estadoIcon me-1"></i>@item.Estado
+                                            </span>
+                                        </td>
+
+                                        <td class="py-3">@Html.DisplayFor(mItem => item.EvidenciaTarea)</td>
+
+                                        <td class="py-3">
+                                            @Html.DisplayFor(mItem => item.ProyectoNavigation.IdProyecto)
+                                        </td>
+
+                                        <td class="py-3">
+                                            @Html.DisplayFor(mItem => item.RecursoTareaNavigation.IdRecurso)
+                                        </td>
+
+                                        <td class="px-4 py-3 text-center">
+                                            <div class="btn-group" role="group">
+                                                <a asp-action="Details" asp-route-id="@item.IdTarea" class="btn btn-sm btn-outline-primary" title="Ver">
+                                                    <i class="bi bi-eye"></i>
+                                                </a>
+                                                <a asp-action="Edit" asp-route-id="@item.IdTarea" class="btn btn-sm btn-outline-warning" title="Editar">
+                                                    <i class="bi bi-pencil"></i>
+                                                </a>
+                                                <a asp-action="Delete" asp-route-id="@item.IdTarea" class="btn btn-sm btn-outline-danger" title="Eliminar">
+                                                    <i class="bi bi-trash"></i>
+                                                </a>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.getElementById('searchInput').addEventListener('keyup', filterTable);
+        document.getElementById('filterProyecto').addEventListener('change', filterTable);
+        document.getElementById('filterEstado').addEventListener('change', filterTable);
+
+        function filterTable() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const proyectoFilter = document.getElementById('filterProyecto').value.toLowerCase();
+            const estadoFilter = document.getElementById('filterEstado').value.toLowerCase();
+
+            const rows = document.querySelectorAll('#tareasTable tbody tr');
+            rows.forEach(row => {
+                const text = row.textContent.toLowerCase();
+                const proyecto = row.cells[5].textContent.toLowerCase();
+                const estado = row.cells[3].textContent.toLowerCase();
+                const matchSearch = text.includes(searchTerm);
+                const matchProyecto = !proyectoFilter || proyecto.includes(proyectoFilter);
+                const matchEstado = !estadoFilter || estado.includes(estadoFilter);
+                row.style.display = matchSearch && matchProyecto && matchEstado ? '' : 'none';
+            });
+        }
+
+        function resetFilters() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('filterProyecto').value = '';
+            document.getElementById('filterEstado').value = '';
+            filterTable();
+        }
+    </script>
+}

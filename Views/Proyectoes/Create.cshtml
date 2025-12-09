@@ -1,0 +1,122 @@
+﻿@model BasesDatosNet.Models.Proyecto
+@{
+    ViewData["Title"] = "Crear Proyecto";
+}
+
+<div class="container py-4">
+    <div class="row mb-4">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a asp-action="Index" class="text-decoration-none">Proyectos</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Crear</li>
+                </ol>
+            </nav>
+            <h1 class="fw-bold text-primary mb-2">
+                <i class="bi bi-plus-circle me-2"></i>Crear Nuevo Proyecto
+            </h1>
+            <p class="text-muted">Complete el formulario para agregar un nuevo proyecto</p>
+        </div>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm rounded-4">
+                <div class="card-body p-4">
+                    <form asp-action="Create">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger rounded-3 mb-4" role="alert"></div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold">
+                                <i class="bi bi-diagram-3 me-2"></i>Nombre del Proyecto
+                            </label>
+                            <input name="NombreProyecto" class="form-control form-control-lg rounded-3"
+                                   placeholder="Ingrese el nombre del proyecto" />
+                        </div>
+
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">
+                                    <i class="bi bi-calendar-event me-2"></i>Fecha de Inicio
+                                </label>
+                                <input name="FechaInicio" type="date" class="form-control form-control-lg rounded-3" />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">
+                                    <i class="bi bi-calendar-check me-2"></i>Fecha de Fin
+                                </label>
+                                <input name="FechaFin" type="date" class="form-control form-control-lg rounded-3" />
+                            </div>
+                        </div>
+
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">
+                                    <i class="bi bi-info-circle me-2"></i>Estado del Proyecto
+                                </label>
+                                <input name="EstadoProyecto" class="form-control form-control-lg rounded-3"
+                                       placeholder="Ej: Activo, En Progreso" />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">
+                                    <i class="bi bi-exclamation-circle me-2"></i>Prioridad
+                                </label>
+                                <input name="Prioridad" class="form-control form-control-lg rounded-3"
+                                       placeholder="Ej: Alta, Media, Baja" />
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold">
+                                <i class="bi bi-code-square me-2"></i>Versión
+                            </label>
+                            <select name="Version" class="form-select form-select-lg rounded-3"
+                                    asp-items="ViewBag.Version">
+                                <option value="">Seleccione una versión</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold">
+                                <i class="bi bi-boxes me-2"></i>Recursos
+                            </label>
+                            <input name="Recursos" class="form-control form-control-lg rounded-3"
+                                   placeholder="Recursos del proyecto" />
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold">
+                                <i class="bi bi-laptop me-2"></i>Programas
+                            </label>
+                            <input name="Programas" class="form-control form-control-lg rounded-3"
+                                   placeholder="Programas utilizados" />
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold">
+                                <i class="bi bi-list-check me-2"></i>Tareas
+                            </label>
+                            <input name="Tareas" class="form-control form-control-lg rounded-3"
+                                   placeholder="Tareas del proyecto" />
+                        </div>
+
+                        <div class="d-flex gap-3 mt-4">
+                            <button type="submit" class="btn btn-primary btn-lg rounded-3 flex-grow-1">
+                                <i class="bi bi-check-circle me-2"></i>Crear Proyecto
+                            </button>
+                            <a asp-action="Index" class="btn btn-outline-secondary btn-lg rounded-3">
+                                <i class="bi bi-x-circle me-2"></i>Cancelar
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

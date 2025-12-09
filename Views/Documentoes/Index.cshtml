@@ -1,0 +1,217 @@
+﻿@model IEnumerable<BasesDatosNet.Models.Documento>
+@{
+    ViewData["Title"] = "Documentos";
+}
+
+<div class="container-fluid py-4">
+    <!-- Header Section -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h1 class="fw-bold text-primary mb-2">
+                        <i class="bi bi-file-earmark-text me-2"></i>Gestión de Documentos
+                    </h1>
+                    <p class="text-muted mb-0">Administra todos los documentos del sistema</p>
+                </div>
+                <div>
+                    <a asp-action="Create" class="btn btn-primary btn-lg rounded-3">
+                        <i class="bi bi-plus-circle me-2"></i>Crear Nuevo Documento
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <!-- Search and Filter Section -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm rounded-3">
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <div class="input-group input-group-lg">
+                                <span class="input-group-text bg-white border-end-0">
+                                    <i class="bi bi-search text-muted"></i>
+                                </span>
+                                <input type="text" class="form-control border-start-0" placeholder="Buscar documentos..." id="searchInput">
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <select class="form-select form-select-lg" id="filterTipo">
+                                <option value="">Todos los tipos</option>
+                                <option value="Factura">Factura</option>
+                                <option value="Contrato">Contrato</option>
+                                <option value="Recibo">Recibo</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <select class="form-select form-select-lg" id="filterEstado">
+                                <option value="">Todos los estados</option>
+                                <option value="Activo">Activo</option>
+                                <option value="Pendiente">Pendiente</option>
+                                <option value="Inactivo">Inactivo</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <button class="btn btn-outline-secondary btn-lg w-100" onclick="resetFilters()">
+                                <i class="bi bi-arrow-clockwise me-2"></i>Limpiar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Table Section -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm rounded-3">
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0" id="documentosTable">
+                            <thead class="bg-light">
+                                <tr>
+                                    <th class="px-4 py-3">
+                                        <i class="bi bi-file-text me-2"></i>@Html.DisplayNameFor(model => model.NombreDocumento)
+                                    </th>
+                                    <th class="py-3">
+                                        <i class="bi bi-tag me-2"></i>@Html.DisplayNameFor(model => model.TipoDocumento)
+                                    </th>
+                                    <th class="py-3">
+                                        <i class="bi bi-hash me-2"></i>@Html.DisplayNameFor(model => model.NumeroDocumento)
+                                    </th>
+                                    <th class="py-3">
+                                        <i class="bi bi-calendar me-2"></i>@Html.DisplayNameFor(model => model.FechaCreacion)
+                                    </th>
+                                    <th class="py-3">
+                                        <i class="bi bi-info-circle me-2"></i>@Html.DisplayNameFor(model => model.Estado)
+                                    </th>
+                                    <th class="py-3">
+                                        <i class="bi bi-person me-2"></i>@Html.DisplayNameFor(model => model.PropietarioNavigation)
+                                    </th>
+                                    <th class="px-4 py-3 text-center">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model)
+                                {
+                                    <tr>
+                                        <td class="px-4 py-3">
+                                            <div class="d-flex align-items-center">
+                                                <i class="bi bi-file-earmark-text text-primary me-2" style="font-size: 1.5rem;"></i>
+                                                <strong>@Html.DisplayFor(modelItem => item.NombreDocumento)</strong>
+                                            </div>
+                                        </td>
+                                        <td class="py-3">
+                                            <span class="badge bg-info bg-opacity-10 text-info px-3 py-2">
+                                                @Html.DisplayFor(modelItem => item.TipoDocumento)
+                                            </span>
+                                        </td>
+                                        <td class="py-3">
+                                            <code class="text-dark">@Html.DisplayFor(modelItem => item.NumeroDocumento)</code>
+                                        </td>
+                                        <td class="py-3">
+                                            @Html.DisplayFor(modelItem => item.FechaCreacion)
+                                        </td>
+                                        <td class="py-3">
+                                            @{
+                                                var estadoClass = item.Estado switch
+                                                {
+                                                    "Activo" => "success",
+                                                    "Pendiente" => "warning",
+                                                    "Inactivo" => "danger",
+                                                    _ => "secondary"
+                                                };
+                                                var estadoIcon = item.Estado switch
+                                                {
+                                                    "Activo" => "check-circle",
+                                                    "Pendiente" => "clock",
+                                                    "Inactivo" => "x-circle",
+                                                    _ => "info-circle"
+                                                };
+                                            }
+                                            <span class="badge bg-@estadoClass bg-opacity-10 text-@estadoClass px-3 py-2">
+                                                <i class="bi bi-@estadoIcon me-1"></i>@Html.DisplayFor(modelItem => item.Estado)
+                                            </span>
+                                        </td>
+                                        <td class="py-3">
+                                            <div class="d-flex align-items-center">
+                                                <div class="bg-primary bg-opacity-10 rounded-circle p-2 me-2">
+                                                    <i class="bi bi-person-fill text-primary"></i>
+                                                </div>
+                                                @Html.DisplayFor(modelItem => item.PropietarioNavigation.IdCliente)
+                                            </div>
+                                        </td>
+                                        <td class="px-4 py-3 text-center">
+                                            <div class="btn-group" role="group">
+                                                <a asp-action="Details" asp-route-id="@item.IdDocumento"
+                                                   class="btn btn-sm btn-outline-primary" title="Ver Detalles">
+                                                    <i class="bi bi-eye"></i>
+                                                </a>
+                                                <a asp-action="Edit" asp-route-id="@item.IdDocumento"
+                                                   class="btn btn-sm btn-outline-warning" title="Editar">
+                                                    <i class="bi bi-pencil"></i>
+                                                </a>
+                                                <a asp-action="Delete" asp-route-id="@item.IdDocumento"
+                                                   class="btn btn-sm btn-outline-danger" title="Eliminar">
+                                                    <i class="bi bi-trash"></i>
+                                                </a>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Search functionality
+        document.getElementById('searchInput').addEventListener('keyup', function() {
+            filterTable();
+        });
+
+        document.getElementById('filterTipo').addEventListener('change', function() {
+            filterTable();
+        });
+
+        document.getElementById('filterEstado').addEventListener('change', function() {
+            filterTable();
+        });
+
+        function filterTable() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const tipoFilter = document.getElementById('filterTipo').value.toLowerCase();
+            const estadoFilter = document.getElementById('filterEstado').value.toLowerCase();
+            const rows = document.querySelectorAll('#documentosTable tbody tr');
+
+            rows.forEach(row => {
+                const text = row.textContent.toLowerCase();
+                const tipo = row.cells[1].textContent.toLowerCase();
+                const estado = row.cells[4].textContent.toLowerCase();
+
+                const matchSearch = text.includes(searchTerm);
+                const matchTipo = !tipoFilter || tipo.includes(tipoFilter);
+                const matchEstado = !estadoFilter || estado.includes(estadoFilter);
+
+                row.style.display = matchSearch && matchTipo && matchEstado ? '' : 'none';
+            });
+        }
+
+        function resetFilters() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('filterTipo').value = '';
+            document.getElementById('filterEstado').value = '';
+            filterTable();
+        }
+    </script>
+}

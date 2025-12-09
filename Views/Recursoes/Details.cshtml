@@ -1,0 +1,117 @@
+﻿@model BasesDatosNet.Models.Recurso
+
+@{
+    ViewData["Title"] = "Detalles del Recurso";
+}
+
+<div class="container py-4">
+    <!-- Header Section -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a asp-action="Index" class="text-decoration-none">Recursos</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Detalles</li>
+                </ol>
+            </nav>
+
+            <h1 class="fw-bold text-primary mb-2">
+                <i class="bi bi-eye me-2"></i>Detalles del Recurso
+            </h1>
+            <p class="text-muted">Información completa del recurso registrado</p>
+        </div>
+    </div>
+
+    <!-- Details Section -->
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm rounded-4">
+                <div class="card-body p-4">
+
+                    <!-- Icon + Title -->
+                    <div class="text-center mb-4 pb-4 border-bottom">
+                        <i class="bi bi-box-seam text-primary mb-3" style="font-size: 4rem;"></i>
+                        <h3 class="fw-bold mb-0">@Html.DisplayFor(model => model.NombreRecurso)</h3>
+                    </div>
+
+                    <!-- Details Grid -->
+                    <div class="row g-4">
+
+                        <!-- Tipo de Recurso -->
+                        <div class="col-md-6">
+                            <div class="detail-item">
+                                <label class="text-muted small mb-2">
+                                    <i class="bi bi-grid me-2"></i>@Html.DisplayNameFor(model => model.TipoRecurso)
+                                </label>
+                                <div class="fw-semibold fs-5">
+                                    <span class="badge bg-info bg-opacity-10 text-info px-3 py-2">
+                                        @Html.DisplayFor(model => model.TipoRecurso)
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Estado del Recurso -->
+                        <div class="col-md-6">
+                            <div class="detail-item">
+                                <label class="text-muted small mb-2">
+                                    <i class="bi bi-info-circle me-2"></i>@Html.DisplayNameFor(model => model.EstadoRecurso)
+                                </label>
+                                <div class="fw-semibold fs-5">
+
+                                    @{
+                                        var estadoClass = Model.EstadoRecurso switch
+                                        {
+                                            "Disponible" => "success",
+                                            "En uso" => "warning",
+                                            "Dañado" => "danger",
+                                            _ => "secondary"
+                                        };
+
+                                        var estadoIcon = Model.EstadoRecurso switch
+                                        {
+                                            "Disponible" => "check-circle",
+                                            "En uso" => "clock",
+                                            "Dañado" => "x-circle",
+                                            _ => "info-circle"
+                                        };
+                                    }
+
+                                    <span class="badge bg-@estadoClass bg-opacity-10 text-@estadoClass px-3 py-2">
+                                        <i class="bi bi-@estadoIcon me-1"></i>@Html.DisplayFor(model => model.EstadoRecurso)
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Cantidad -->
+                        <div class="col-md-6">
+                            <div class="detail-item">
+                                <label class="text-muted small mb-2">
+                                    <i class="bi bi-hash me-2"></i>@Html.DisplayNameFor(model => model.CantidadRecurso)
+                                </label>
+                                <div class="fw-semibold fs-5">
+                                    <code class="text-dark bg-light px-3 py-2 rounded">
+                                        @Html.DisplayFor(model => model.CantidadRecurso)
+                                    </code>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="d-flex gap-3 mt-4 pt-4 border-top">
+                        <a asp-action="Edit" asp-route-id="@Model?.IdRecurso" class="btn btn-warning btn-lg rounded-3 flex-grow-1">
+                            <i class="bi bi-pencil me-2"></i>Editar
+                        </a>
+                        <a asp-action="Index" class="btn btn-outline-secondary btn-lg rounded-3">
+                            <i class="bi bi-arrow-left me-2"></i>Volver
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,144 @@
+﻿@model BasesDatosNet.Models.Proyecto
+
+@{
+    ViewData["Title"] = "Detalles del Proyecto";
+}
+
+<div class="container py-4">
+    <!-- Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a asp-action="Index" class="text-decoration-none">Proyectos</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Detalles</li>
+                </ol>
+            </nav>
+
+            <h1 class="fw-bold text-primary mb-2">
+                <i class="bi bi-eye me-2"></i>Detalles del Proyecto
+            </h1>
+            <p class="text-muted">Información completa del proyecto</p>
+        </div>
+    </div>
+
+    <!-- Details Card -->
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+
+            <div class="card border-0 shadow-sm rounded-4">
+                <div class="card-body p-4">
+
+                    <!-- Icon + Title -->
+                    <div class="text-center mb-4 pb-4 border-bottom">
+                        <i class="bi bi-kanban text-primary mb-3" style="font-size: 4rem;"></i>
+                        <h3 class="fw-bold mb-0">@Html.DisplayFor(model => model.NombreProyecto)</h3>
+                    </div>
+
+                    <!-- Detail Grid -->
+                    <div class="row g-4">
+
+                        <!-- Fecha Inicio -->
+                        <div class="col-md-6">
+                            <label class="text-muted small mb-2">
+                                <i class="bi bi-calendar-event me-2"></i>@Html.DisplayNameFor(m => m.FechaInicio)
+                            </label>
+                            <div class="fw-semibold fs-5">
+                                @Html.DisplayFor(m => m.FechaInicio)
+                            </div>
+                        </div>
+
+                        <!-- Fecha Fin -->
+                        <div class="col-md-6">
+                            <label class="text-muted small mb-2">
+                                <i class="bi bi-calendar-check me-2"></i>@Html.DisplayNameFor(m => m.FechaFin)
+                            </label>
+                            <div class="fw-semibold fs-5">
+                                @Html.DisplayFor(m => m.FechaFin)
+                            </div>
+                        </div>
+
+                        <!-- Estado -->
+                        <div class="col-md-6">
+                            <label class="text-muted small mb-2">
+                                <i class="bi bi-info-circle me-2"></i>@Html.DisplayNameFor(m => m.EstadoProyecto)
+                            </label>
+                            <div class="fw-semibold fs-5">
+                                <span class="badge bg-info bg-opacity-10 text-info px-3 py-2">
+                                    @Html.DisplayFor(m => m.EstadoProyecto)
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Prioridad -->
+                        <div class="col-md-6">
+                            <label class="text-muted small mb-2">
+                                <i class="bi bi-flag me-2"></i>@Html.DisplayNameFor(m => m.Prioridad)
+                            </label>
+                            <div class="fw-semibold fs-5">
+                                <span class="badge bg-warning bg-opacity-10 text-warning px-3 py-2">
+                                    @Html.DisplayFor(m => m.Prioridad)
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Recursos -->
+                        <div class="col-md-6">
+                            <label class="text-muted small mb-2">
+                                <i class="bi bi-people me-2"></i>@Html.DisplayNameFor(m => m.Recursos)
+                            </label>
+                            <div class="fw-semibold fs-5">
+                                @Html.DisplayFor(m => m.Recursos)
+                            </div>
+                        </div>
+
+                        <!-- Programas -->
+                        <div class="col-md-6">
+                            <label class="text-muted small mb-2">
+                                <i class="bi bi-pc-display me-2"></i>@Html.DisplayNameFor(m => m.Programas)
+                            </label>
+                            <div class="fw-semibold fs-5">
+                                @Html.DisplayFor(m => m.Programas)
+                            </div>
+                        </div>
+
+                        <!-- Tareas -->
+                        <div class="col-12">
+                            <label class="text-muted small mb-2">
+                                <i class="bi bi-list-check me-2"></i>@Html.DisplayNameFor(m => m.Tareas)
+                            </label>
+                            <div class="fw-semibold fs-5">
+                                @Html.DisplayFor(m => m.Tareas)
+                            </div>
+                        </div>
+
+                        <!-- Version -->
+                        <div class="col-12">
+                            <label class="text-muted small mb-2">
+                                <i class="bi bi-box-seam me-2"></i>@Html.DisplayNameFor(m => m.VersionNavigation)
+                            </label>
+                            <div class="fw-semibold fs-5">
+                                @Html.DisplayFor(m => m.VersionNavigation.IdVersion)
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Buttons -->
+                    <div class="d-flex gap-3 mt-4 pt-4 border-top">
+                        <a asp-action="Edit" asp-route-id="@Model?.IdProyecto" class="btn btn-warning btn-lg rounded-3 flex-grow-1">
+                            <i class="bi bi-pencil me-2"></i>Editar
+                        </a>
+
+                        <a asp-action="Index" class="btn btn-outline-secondary btn-lg rounded-3">
+                            <i class="bi bi-arrow-left me-2"></i>Volver
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
